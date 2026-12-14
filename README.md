@@ -2,7 +2,7 @@
 
 A tap-through prototype of the Cement App for a 12-inch in-cab display (1280×720).
 
-**Play it:** https://tejeshxdesigns.github.io/cement-app-prototype/
+**Play it:** https://tejeshxdesigns.github.io/Cement-app-prototype/
 
 - Start on Home, open the app from the *Current Cement Trip* widget or **Apps → Cement App**.
 - Each stage runs live and stops on its pop-up: tap the highlighted button to move on
