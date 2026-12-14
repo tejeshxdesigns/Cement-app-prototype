@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cement App · 12-inch dash prototype</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0A0A0B;color:#F3F4F6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1280px;margin:0 auto}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:#0D0E10 center/100% 100% no-repeat;border-radius:14px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+video{position:absolute;inset:0;width:100%;height:100%;opacity:0;background:transparent;pointer-events:none}
+.stage.vid video{opacity:1}
+.hs{position:absolute;z-index:2;border:0;padding:0;margin:0;background:transparent;cursor:pointer;border-radius:10px;outline:none}
+.hs:focus-visible{box-shadow:0 0 0 3px #4FB8E0 inset}
+.hs.cta{border-radius:4px;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(227,195,115,.75)}100%{box-shadow:0 0 0 14px rgba(227,195,115,0)}}
+.stage.hint .hs{background:rgba(79,184,224,.22);box-shadow:0 0 0 2px #4FB8E0 inset}
+.tip{position:absolute;z-index:3;left:50%;bottom:4%;transform:translateX(-50%);padding:8px 14px;border-radius:20px;background:rgba(0,0,0,.72);color:#E3C373;font-size:clamp(11px,1.3vw,15px);letter-spacing:.04em;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.tip.off{opacity:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage" id="stage" role="application" aria-label="Cement App 12-inch dash prototype">
+    <video id="vid" muted playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback" preload="auto"></video>
+    <div class="tip" id="tip">Tap the screen to explore · tap empty space to see what's tappable</div>
+  </div>
+</div>
+<script>
+(function(){
+var S={"home":[[96,0,306,56,"app-loading","Return to Cement App, stage Loading"],[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[100,124,595,584,"app-loading","Current cement trip, stage Loading. Open"]],"apps":[[96,0,306,56,"app-loading","Return to Cement App, stage Loading"],[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[120,155,270,176,"app-loading","Cement App Running \u00b7 Loading"]],"app-loading":[[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[1161,466,111,56,"circle-loading","Swipe for full view"],[973,331,87,87,"app-loading","Loading"],[1060,331,87,87,"app-full","Transport Full"],[973,418,87,87,"app-empty","Transport Empty"],[1060,418,87,87,"app-unloading","Un-loading"]],"app-full":[[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[905,40,351,56,"app-loading","PREVIEW \u00b7 STAGE 2 \u00b7 BACK TO LIVE"],[1161,466,111,56,"circle-full","Swipe for full view"],[973,331,87,87,"app-loading","Loading"],[1060,331,87,87,"app-full","Transport Full"],[973,418,87,87,"app-empty","Transport Empty"],[1060,418,87,87,"app-unloading","Un-loading"]],"circle-full":[[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[604,40,351,56,"app-loading","PREVIEW \u00b7 STAGE 2 \u00b7 BACK TO LIVE"],[152,132,165,56,"app-full","Back to stage"],[1126,324,96,60,"app-empty","Next Pick Pickup Route"]],"app-unloading":[[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[905,40,351,56,"app-loading","PREVIEW \u00b7 STAGE 3 \u00b7 BACK TO LIVE"],[1161,466,111,56,"circle-unloading","Swipe for full view"],[973,331,87,87,"app-loading","Loading"],[1060,331,87,87,"app-full","Transport Full"],[973,418,87,87,"app-empty","Transport Empty"],[1060,418,87,87,"app-unloading","Un-loading"]],"circle-unloading":[[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[604,40,351,56,"app-loading","PREVIEW \u00b7 STAGE 3 \u00b7 BACK TO LIVE"],[152,132,165,56,"app-unloading","Back to stage"],[1126,324,96,60,"app-empty","Next Pick Pickup Route"]],"app-empty":[[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[905,40,351,56,"app-loading","PREVIEW \u00b7 STAGE 4 \u00b7 BACK TO LIVE"],[100,540,244,168,"app-empty-r1","Pickup Route 1 Hudson Yards Tower C site"],[316,540,276,168,"app-empty-r2","Pickup Route 2 Gowanus Canal Lofts site "],[564,540,276,168,"app-empty-r3","Pickup Route 3 Long Island City Park sit"],[1161,466,111,56,"circle-empty","Swipe for full view"],[973,331,87,87,"app-loading","Loading"],[1060,331,87,87,"app-full","Transport Full"],[973,418,87,87,"app-empty","Transport Empty"],[1060,418,87,87,"app-unloading","Un-loading"]],"circle-empty":[[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[604,40,351,56,"app-loading","PREVIEW \u00b7 STAGE 4 \u00b7 BACK TO LIVE"],[152,132,165,56,"app-empty","Back to stage"],[1126,324,96,60,"app-empty","Next Pick Pickup Route"]],"circle-loading":[[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[152,132,165,56,"app-loading","Back to stage"],[1126,324,96,60,"app-empty","Next Pick Pickup Route"]],"app-empty-r1":[[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[905,40,351,56,"app-loading","PREVIEW \u00b7 STAGE 4 \u00b7 BACK TO LIVE"],[100,540,244,168,"app-empty-r1","Pickup Route 1 Hudson Yards Tower C site"],[316,540,276,168,"app-empty-r2","Pickup Route 2 Gowanus Canal Lofts site "],[564,540,276,168,"app-empty-r3","Pickup Route 3 Long Island City Park sit"],[1161,466,111,56,"circle-empty","Swipe for full view"],[973,331,87,87,"app-loading","Loading"],[1060,331,87,87,"app-full","Transport Full"],[973,418,87,87,"app-empty","Transport Empty"],[1060,418,87,87,"app-unloading","Un-loading"]],"app-empty-r2":[[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[905,40,351,56,"app-loading","PREVIEW \u00b7 STAGE 4 \u00b7 BACK TO LIVE"],[100,540,244,168,"app-empty-r1","Pickup Route 1 Hudson Yards Tower C site"],[316,540,276,168,"app-empty-r2","Pickup Route 2 Gowanus Canal Lofts site "],[564,540,276,168,"app-empty-r3","Pickup Route 3 Long Island City Park sit"],[1161,466,111,56,"circle-empty","Swipe for full view"],[973,331,87,87,"app-loading","Loading"],[1060,331,87,87,"app-full","Transport Full"],[973,418,87,87,"app-empty","Transport Empty"],[1060,418,87,87,"app-unloading","Un-loading"]],"app-empty-r3":[[8,52,72,80,"home","Home"],[8,472,72,80,"apps","Apps"],[905,40,351,56,"app-loading","PREVIEW \u00b7 STAGE 4 \u00b7 BACK TO LIVE"],[100,540,244,168,"app-empty-r1","Pickup Route 1 Hudson Yards Tower C site"],[316,540,276,168,"app-empty-r2","Pickup Route 2 Gowanus Canal Lofts site "],[564,540,276,168,"app-empty-r3","Pickup Route 3 Long Island City Park sit"],[1161,466,111,56,"circle-empty","Swipe for full view"],[973,331,87,87,"app-loading","Loading"],[1060,331,87,87,"app-full","Transport Full"],[973,418,87,87,"app-empty","Transport Empty"],[1060,418,87,87,"app-unloading","Un-loading"]]};
+var W=1280,H=720,stage=document.getElementById('stage'),vid=document.getElementById('vid'),tip=document.getElementById('tip');
+var RAIL=[[8,52,72,80,'home','Home'],[8,472,72,80,'apps','Apps']];
+var POP=[426,457];
+var C={
+ 's1-loading':{end:[[POP[0],POP[1],240,64,'s2-full','Start driving',1]]},
+ 's2-full':{end:[[POP[0],POP[1],290,64,'s3-unloading','Begin auto parking',1]]},
+ 's3-unloading':{end:[[POP[0],POP[1],240,64,'s4-empty','Choose route',1]]},
+ 's4-empty':{end:[[100,540,244,168,'s5-route1','Pickup route 1',1],[316,540,276,168,'s5-route2','Pickup route 2',1],[564,540,276,168,'s5-route3','Pickup route 3',1]]},
+ 's5-route1':{next:'app-loading'},'s5-route2':{next:'app-loading'},'s5-route3':{next:'app-loading'}
+};
+// a tap that opens the app or picks a stage runs that stage live
+var OPEN={'app-loading':'s1-loading'};
+var Q={'Loading':'s1-loading','Transport Full':'s2-full','Un-loading':'s3-unloading','Transport Empty':'s4-empty'};
+var cur=null,hintT,x0=null,first=true;
+Object.keys(S).forEach(function(k){(new Image()).src='s/'+k+'.webp';});
+Object.keys(C).forEach(function(k){(new Image()).src='v/'+k+'-end.webp';});
+function clear(){[].slice.call(stage.querySelectorAll('.hs')).forEach(function(e){e.remove();});}
+function spots(list){list.forEach(function(h){
+  var b=document.createElement('button');b.className='hs'+(h[6]?' cta':'');b.type='button';b.setAttribute('aria-label',h[5]);
+  b.style.left=(h[0]/W*100)+'%';b.style.top=(h[1]/H*100)+'%';b.style.width=(h[2]/W*100)+'%';b.style.height=(h[3]/H*100)+'%';
+  b.addEventListener('click',function(e){e.stopPropagation();go(h[4]);});stage.appendChild(b);});}
+function still(s){
+  cur=s;vid.pause();stage.classList.remove('vid');stage.style.backgroundImage='url(s/'+s+'.webp)';clear();
+  spots(S[s].map(function(h){
+    var t=h[4],l=h[5];
+    if(Q[l]&&/^app-/.test(s))t=Q[l];               // wheel quadrant: run that stage
+    else if(/^(Return to Cement|Current cement trip|Cement App Running)/.test(l))t='s1-loading';
+    return [h[0],h[1],h[2],h[3],t,l];
+  }));
+}
+function clip(c){
+  cur=c;clear();spots(RAIL);
+  vid.src='v/'+c+'.mp4';var p=vid.play();if(p&&p.catch)p.catch(function(){});
+}
+vid.addEventListener('playing',function(){stage.classList.add('vid');});
+vid.addEventListener('ended',function(){
+  var c=C[cur];if(!c)return;
+  stage.style.backgroundImage='url(v/'+cur+'-end.webp)';
+  if(c.next){still(c.next);return;}
+  clear();spots(RAIL.concat(c.end));
+});
+function go(t){if(first){first=false;tip.classList.add('off');}if(C[t])clip(t);else still(t);}
+stage.addEventListener('click',function(){if(first){first=false;tip.classList.add('off');}stage.classList.add('hint');clearTimeout(hintT);hintT=setTimeout(function(){stage.classList.remove('hint');},700);});
+stage.addEventListener('pointerdown',function(e){x0=e.clientX;});
+stage.addEventListener('pointerup',function(e){if(x0===null||!S[cur])return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)<stage.getBoundingClientRect().width*0.12)return;var p=cur.split('-');
+  if(dx<0&&p[0]==='app')go('circle-'+p[1]);else if(dx>0&&p[0]==='circle')go('app-'+p[1]);});
+stage.addEventListener('contextmenu',function(e){e.preventDefault();});
+stage.addEventListener('dragstart',function(e){e.preventDefault();});
+still('home');
+})();
+</script>
+</body>
+</html>
